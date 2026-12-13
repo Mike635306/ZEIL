@@ -1,8 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
-export const runtime = "nodejs";
-
 type TrainingExercise = {
   name: string;
   workout: "A" | "B";
