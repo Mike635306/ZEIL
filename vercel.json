@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/send-training-email",
+      "schedule": "0 10 * * 3,5"
+    }
+  ]
+}

@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Forma
 
-## Getting Started
+Личное приложение для планирования тренировок и отслеживания прогресса. По умолчанию планы, история, настройки и изображения хранятся в IndexedDB браузера.
 
-First, run the development server:
+## Запуск локально
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Для разработки откройте [http://localhost:3000](http://localhost:3000). Cron-рассылка работает после деплоя на Vercel.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Возможности
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Workout A по средам и Workout B по пятницам; упражнения и изображения пользователь настраивает сам.
+- Режим тренировки, таймер отдыха, история сессий, график веса и календарь.
+- Светлая/тёмная темы, мобильная навигация, импорт/экспорт JSON и PWA.
+- Автоматическое письмо с планом Workout A по средам и Workout B по пятницам в 13:00 Europe/Moscow.
 
-## Learn More
+## Установка на устройство
 
-To learn more about Next.js, take a look at the following resources:
+Открой сайт через HTTPS после деплоя на Vercel (или через `http://localhost:3000` при локальной разработке). В разделе «Настройки» нажми «Установить». В Chrome/Edge также можно выбрать «Установить Forma» в меню браузера. На iPhone/iPad открой сайт в Safari, нажми «Поделиться» и выбери «На экран Домой».
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+После установки приложение запускается отдельно от вкладок браузера. Service worker сохраняет оболочку приложения и уже открытые изображения для офлайн-доступа.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Настройка писем
 
-## Deploy on Vercel
+Для расписания нужны Vercel Cron, Supabase и Resend:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Создайте проект Supabase и выполните SQL из `supabase/schema.sql`.
+2. В Resend создайте API-ключ и настройте подтверждённый адрес отправителя.
+3. Перенесите переменные из `.env.example` в `.env.local` для локальной работы и заполните значения, сохранив настроенный `TRAINING_EMAIL_TO`. Для деплоя задайте те же переменные в Vercel Project Settings → Environment Variables. `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY` и `CRON_SECRET` — только серверные секреты; не добавляйте их в `NEXT_PUBLIC_*`.
+4. Создайте Vercel-проект с Root Directory `my-app` и задеплойте его. `vercel.json` запускает endpoint в 10:00 UTC по средам и пятницам (13:00 по Москве).
+5. В разделе «Настройки» приложения вставьте значение `TRAINING_SYNC_TOKEN`. Изменения списка и параметров упражнений будут синхронизироваться в Supabase, откуда cron возьмёт план для письма.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+В Supabase отправляются только названия упражнений, тренировка, подходы, повторы, вес и отдых — без фотографий и комментариев. Resend получает сформированное письмо для доставки на `TRAINING_EMAIL_TO`. Пока серверные переменные и токен синхронизации не настроены, письма не отправляются.

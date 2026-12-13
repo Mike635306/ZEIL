@@ -1,0 +1,20 @@
+{
+  "name": "Forma — твой личный ритм",
+  "short_name": "Forma",
+  "description": "Личное пространство для тренировок и прогресса.",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0b0c",
+  "theme_color": "#0a0b0c",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/forma-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
